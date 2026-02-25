@@ -1,0 +1,174 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* CHU Montpellier - Professional Medical Color Scheme - Light Mode */
+  --background: #F4F6F9;
+  --foreground: #1A1A2E;
+  --card: #FFFFFF;
+  --card-foreground: #1A1A2E;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A2E;
+  --primary: #0A2E5C;
+  --primary-foreground: #FFFFFF;
+  --secondary: #1565C0;
+  --secondary-foreground: #FFFFFF;
+  --muted: #E0E7F1;
+  --muted-foreground: #666B7F;
+  --accent: #00BFA5;
+  --accent-foreground: #FFFFFF;
+  --destructive: #E53935;
+  --destructive-foreground: #FFFFFF;
+  --border: #D8DFE8;
+  --input: #EDF0F5;
+  --ring: #0A2E5C;
+  --chart-1: #0A2E5C;
+  --chart-2: #1565C0;
+  --chart-3: #00BFA5;
+  --chart-4: #FB8C00;
+  --chart-5: #E53935;
+  --radius: 0.625rem;
+  --sidebar: #F4F6F9;
+  --sidebar-foreground: #1A1A2E;
+  --sidebar-primary: #0A2E5C;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #00BFA5;
+  --sidebar-accent-foreground: #1A1A2E;
+  --sidebar-border: #D8DFE8;
+  --sidebar-ring: #0A2E5C;
+}
+
+.dark {
+  /* CHU Montpellier - Professional Medical Color Scheme - Dark Mode */
+  --background: #0F1419;
+  --foreground: #F0F2F5;
+  --card: #1A1F2E;
+  --card-foreground: #F0F2F5;
+  --popover: #1A1F2E;
+  --popover-foreground: #F0F2F5;
+  --primary: #42A5F5;
+  --primary-foreground: #0F1419;
+  --secondary: #64B5F6;
+  --secondary-foreground: #0F1419;
+  --muted: #2A2F3E;
+  --muted-foreground: #9E9EAE;
+  --accent: #26C6DA;
+  --accent-foreground: #0F1419;
+  --destructive: #EF5350;
+  --destructive-foreground: #0F1419;
+  --border: #2A2F3E;
+  --input: #232A37;
+  --ring: #42A5F5;
+  --chart-1: #42A5F5;
+  --chart-2: #64B5F6;
+  --chart-3: #26C6DA;
+  --chart-4: #FFA726;
+  --chart-5: #EF5350;
+  --sidebar: #141820;
+  --sidebar-foreground: #F0F2F5;
+  --sidebar-primary: #42A5F5;
+  --sidebar-primary-foreground: #0F1419;
+  --sidebar-accent: #26C6DA;
+  --sidebar-accent-foreground: #0F1419;
+  --sidebar-border: #2A2F3E;
+  --sidebar-ring: #42A5F5;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Severity Badge Styles - Medical Color Coding */
+  .badge-mineur {
+    @apply bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300;
+  }
+  
+  .badge-modere {
+    @apply bg-yellow-100 text-yellow-700 dark:bg-yellow-950 dark:text-yellow-300;
+  }
+  
+  .badge-majeur {
+    @apply bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300;
+  }
+  
+  .badge-critique {
+    @apply bg-red-900 text-red-50 dark:bg-red-950 dark:text-red-200;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  /* Status Badge Styles */
+  .badge-ouvert {
+    @apply bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300;
+  }
+  
+  .badge-encours {
+    @apply bg-yellow-100 text-yellow-700 dark:bg-yellow-950 dark:text-yellow-300;
+  }
+  
+  .badge-resolu {
+    @apply bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300;
+  }
+  
+  .badge-ferme {
+    @apply bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300;
+  }
+  
+  /* Medical Data Table Styles */
+  .table-row-hover {
+    @apply hover:bg-muted/50 transition-colors;
+  }
+  
+  /* Form Input Focus State */
+  .input-focus {
+    @apply focus:ring-2 focus:ring-primary focus:border-transparent;
+  }
+}
